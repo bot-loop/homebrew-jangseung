@@ -1,0 +1,71 @@
+name: cask 갱신
+
+# 본 저장소(dj258255/b-studio)의 최신 안정 릴리스를 읽어 Casks/jangseung.rb의 version·sha256을 고친다.
+# 본 저장소에 이 저장소 쓰기 토큰을 두지 않으려고, 이 저장소가 스스로 주기적으로 읽는다(각 저장소는 자기 GITHUB_TOKEN만 씀).
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/**, .github/workflows/bump.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: 시험
+        run: node --test scripts/bump-cask.test.mjs
+      - name: 최신 릴리스로 cask 고치기
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REPO: dj258255/b-studio
+        run: |
+          set -euo pipefail
+          # 사전 배포 판·초안은 latest가 아니다
+          tag=$(gh release view --repo "$SOURCE_REPO" --json tagName --jq .tagName)
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "안정 판 태그가 아니라 건너뜁니다: $tag"; exit 0; }
+          version="${tag#v}"
+          dir="$RUNNER_TEMP/sha"
+          mkdir -p "$dir"
+          # 묶음이 없는 옛 릴리스(v0.4.0 이하)면 받을 .sha256이 없다
+          if ! gh release download "$tag" --repo "$SOURCE_REPO" --pattern 'jangseung-*-darwin-*.tar.gz.sha256' --dir "$dir"; then
+            echo "$tag 에 묶음 sha256이 없어 건너뜁니다"
+            exit 0
+          fi
+          set +e
+          node scripts/bump-cask.mjs "$version" "$dir" Casks/jangseung.rb
+          code=$?
+          set -e
+          case "$code" in
+            0) echo "changed=true" >> "$GITHUB_OUTPUT"; echo "version=$version" >> "$GITHUB_OUTPUT" ;;
+            3) echo "바꿀 것이 없습니다" ;;
+            *) exit "$code" ;;
+          esac
+      - name: 올리기
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          ruby -c Casks/jangseung.rb
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Casks/jangseung.rb
+          git commit -m "jangseung $VERSION"
+          git push origin HEAD:main
