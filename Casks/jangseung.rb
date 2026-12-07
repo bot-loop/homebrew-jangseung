@@ -1,9 +1,9 @@
 cask "jangseung" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.0.0"
-  sha256 arm:   "0000000000000000000000000000000000000000000000000000000000000000",
-         intel: "0000000000000000000000000000000000000000000000000000000000000000"
+  version "0.5.0"
+  sha256 arm:   "8380b00a1b0ca2c2c837409088e9bc2ff02cd96d8f1f76d35a71af6be68803d4",
+         intel: "7e4f2949ccc8629b2b54a50fc4c048b472d59ad891debe19b1348376a21edd85"
 
   url "https://github.com/dj258255/b-studio/releases/download/v#{version}/jangseung-#{version}-darwin-#{arch}.tar.gz"
   name "jangseung"
