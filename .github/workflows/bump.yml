@@ -1,6 +1,6 @@
 name: cask 갱신
 
-# 본 저장소(dj258255/b-studio)의 최신 안정 릴리스를 읽어 Casks/jangseung.rb의 version·sha256을 고친다.
+# 본 저장소(bot-loop/jangseung)의 최신 안정 릴리스를 읽어 Casks/jangseung.rb의 version·sha256을 고친다.
 # 본 저장소에 이 저장소 쓰기 토큰을 두지 않으려고, 이 저장소가 스스로 주기적으로 읽는다(각 저장소는 자기 GITHUB_TOKEN만 씀).
 on:
   schedule:
@@ -34,7 +34,7 @@ jobs:
         id: bump
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_REPO: dj258255/b-studio
+          SOURCE_REPO: bot-loop/jangseung
         run: |
           set -euo pipefail
           # 사전 배포 판·초안은 latest가 아니다

@@ -5,10 +5,10 @@ cask "jangseung" do
   sha256 arm:   "8380b00a1b0ca2c2c837409088e9bc2ff02cd96d8f1f76d35a71af6be68803d4",
          intel: "7e4f2949ccc8629b2b54a50fc4c048b472d59ad891debe19b1348376a21edd85"
 
-  url "https://github.com/dj258255/b-studio/releases/download/v#{version}/jangseung-#{version}-darwin-#{arch}.tar.gz"
+  url "https://github.com/bot-loop/jangseung/releases/download/v#{version}/jangseung-#{version}-darwin-#{arch}.tar.gz"
   name "jangseung"
   desc "AI 코딩 에이전트의 완료 선언을 믿지 않고 확인하는 터미널 작업대"
-  homepage "https://github.com/dj258255/b-studio"
+  homepage "https://github.com/bot-loop/jangseung"
 
   livecheck do
     url :url

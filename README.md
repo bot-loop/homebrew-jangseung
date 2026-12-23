@@ -1,15 +1,16 @@
 # homebrew-jangseung
 
-[jangseung](https://github.com/dj258255/b-studio)의 Homebrew tap입니다.
+[jangseung](https://github.com/bot-loop/jangseung)의 Homebrew tap입니다.
 
 ```sh
-brew install --cask dj258255/jangseung/jangseung
+brew install --cask bot-loop/jangseung/jangseung
 jangseung
 ```
 
 - macOS 13 이상, Apple Silicon(arm64)과 Intel(x64)
 - Docker(Colima 또는 Docker Desktop)와 로그인한 Claude Code CLI가 필요함
-- 새 판: `jangseung update`(안에서 `brew upgrade --cask jangseung`을 부름)
+- 새 판: `jangseung update`(설치한 tap의 이름으로 `brew upgrade --cask <tap>/jangseung`을 부름)
+- 2026-12-23에 이 tap과 본 저장소를 `dj258255`에서 `bot-loop` 조직으로 옮겼습니다. 그 전에 `dj258255/jangseung`으로 받았으면 그대로 써도 됩니다(GitHub가 옛 주소를 넘겨 줌).
 
 ## 서명과 격리 표시
 
